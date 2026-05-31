@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+<meta name="description" content="Forever Catholique - Catholic Chapel at Forever TVET Institute, Nyacyonga, Gasabo District, Rwanda" />
+<title>Forever Catholique | Catholic Chapel</title>
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/211/211545.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+        --catholic-gold: #c9a03d;
+        --catholic-gold-dark: #a07828;
+        --catholic-purple: #6b2e6b;
+        --catholic-red: #8b0000;
+        --catholic-blue: #1e3a5f;
+        --catholic-cream: #faf6e9;
+        --catholic-teal: #0e7162;
+        --catholic-teal-dark: #0a5549;
+        --gradient-gold: linear-gradient(135deg, #c9a03d 0%, #f4d03f 100%);
+        --gradient-teal: linear-gradient(135deg, #0e7162 0%, #1a9b87 100%);
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+        --shadow-md: 0 4px 15px rgba(0,0,0,0.1);
+        --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+        --bg-body: #faf6e9;
+        --text-primary: #333;
+        --card-bg: white;
+        --border-light: #eee;
+    }
+    body.dark-mode {
+        --catholic-cream: #121212;
+        --catholic-teal: #2a9d8f;
+        --catholic-gold: #f4d03f;
+        --bg-body: #121212;
+        --text-primary: #e0e0e0;
+        --card-bg: #1e1e2e;
+        --border-light: #2a2a3a;
+        background: #121212;
+        color: #e0e0e0;
+    }
+    body {
+        font-family: 'Open Sans', sans-serif;
+        background: var(--bg-body);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        transition: background 0.3s, color 0.2s;
+    }
+    /* Loading Screen */
+    .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        transition: opacity 0.8s ease-out, visibility 0.8s;
+    }
+    .loading-screen.hide { opacity: 0; visibility: hidden; }
+    .loading-logo {
+        width: 100px; height: 100px; border-radius: 50%;
+        animation: pulse 1.5s ease-in-out infinite;
+        border: 3px solid var(--catholic-gold);
+    }
+    .loading-text { margin-top: 1.5rem; color: var(--catholic-gold); font-size: 1.2rem; letter-spacing: 4px; font-family: 'Cormorant Garamond', serif; }
+    .loading-spinner {
+        width: 40px; height: 40px;
+        border: 3px solid rgba(201, 160, 61, 0.3);
+        border-radius: 50%;
+        border-top-color: var(--catholic-gold);
+        animation: spin 1s linear infinite;
+        margin-top: 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    /* Header */
+    .header {
+        background: rgba(26, 10, 46, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 0.8rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 2px solid var(--catholic-gold);
+    }
+    body.dark-mode .header { background: rgba(13, 13, 26, 0.98); }
+    .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .logo-area { display: flex; align-items: center; gap: 0.8rem; }
+    .logo-img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--catholic-gold); }
+    .logo-text { font-size: 1.1rem; font-weight: 700; font-family: 'Cormorant Garamond', serif; color: var(--catholic-gold); }
+    .nav-menu { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; align-items: center; }
+    .nav-menu a { text-decoration: none; color: #e0e0e0; font-weight: 500; transition: color 0.3s; font-size: 0.9rem; cursor: pointer; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--catholic-gold); }
+    .dark-mode-toggle {
+        background: rgba(255,255,255,0.15);
+        border: none;
+        border-radius: 30px;
+        padding: 0.4rem 1rem;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+    }
+    .dark-mode-toggle:hover { background: var(--catholic-gold); color: #1a0a2e; }
+    body.dark-mode .dark-mode-toggle { background: rgba(0,0,0,0.5); color: var(--catholic-gold); }
+
+    /* Admin & Chat floating buttons */
+    .admin-float-btn, .chat-float-btn {
+        position: fixed;
+        bottom: 30px;
+        width: 60px;
+        height: 60px;
+        background: var(--gradient-teal);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-lg);
+        z-index: 999;
+        transition: all 0.3s;
+        border: 2px solid var(--catholic-gold);
+    }
+    .admin-float-btn { right: 30px; }
+    .chat-float-btn { left: 30px; animation: pulse-glow 2s infinite; }
+    .admin-float-btn:hover, .chat-float-btn:hover { transform: scale(1.1); }
+    .admin-float-btn i, .chat-float-btn i { font-size: 1.8rem; color: white; }
+    @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(201, 160, 61, 0.7); } 50% { box-shadow: 0 0 0 15px rgba(201, 160, 61, 0); } }
+
+    /* Chat Modal (same as before) */
+    .chat-modal {
+        position: fixed; bottom: 110px; left: 30px; width: 380px; height: 520px;
+        background: var(--card-bg); border-radius: 20px; box-shadow: var(--shadow-lg);
+        z-index: 1000; display: none; flex-direction: column; overflow: hidden;
+        border: 2px solid var(--catholic-gold);
+    }
+    .chat-modal.open { display: flex; animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .chat-header { background: var(--gradient-teal); color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .chat-header h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+    .close-chat { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+    .chat-messages { flex:1; overflow-y: auto; padding:1rem; display:flex; flex-direction:column; gap:0.8rem; background: var(--bg-body); }
+    .chat-message { max-width:85%; padding:0.6rem 1rem; border-radius:18px; font-size:0.85rem; line-height:1.4; }
+    .chat-message.user-message { background: var(--gradient-teal); color: white; align-self: flex-end; border-bottom-right-radius:5px; }
+    .chat-message.other-message { background: var(--card-bg); color: var(--text-primary); align-self: flex-start; border:1px solid var(--border-light); border-bottom-left-radius:5px; }
+    .chat-message .message-name { font-weight:700; font-size:0.7rem; margin-bottom:0.2rem; display:block; color: var(--catholic-gold); }
+    .chat-message.user-message .message-name { color:rgba(255,255,255,0.9); }
+    .chat-message .message-time { font-size:0.6rem; margin-top:0.3rem; display:block; opacity:0.7; }
+    .chat-input-area { display:flex; padding:0.8rem; background: var(--card-bg); border-top:1px solid var(--border-light); gap:0.5rem; }
+    .chat-input { flex:1; padding:0.6rem; border:1px solid var(--border-light); border-radius:25px; outline:none; background: var(--bg-body); color: var(--text-primary); }
+    .chat-send-btn { background: var(--gradient-teal); border:none; width:40px; height:40px; border-radius:50%; color:white; cursor:pointer; }
+    .chat-name-prompt { padding:1rem; text-align:center; background: var(--card-bg); border-top:1px solid var(--border-light); }
+    .chat-name-prompt input { width:100%; padding:0.6rem; margin:0.5rem 0; border:1px solid var(--border-light); border-radius:25px; background: var(--bg-body); color: var(--text-primary); }
+
+    /* Admin Dashboard */
+    .admin-dashboard {
+        position: fixed; top: 0; right: -550px; width: 550px; height: 100vh;
+        background: var(--card-bg); box-shadow: var(--shadow-lg); z-index: 1001;
+        transition: right 0.3s ease; overflow-y: auto; border-left: 3px solid var(--catholic-gold);
+    }
+    .admin-dashboard.open { right: 0; }
+    .dashboard-header { background: var(--gradient-teal); color: white; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top:0; z-index:10; }
+    .close-dashboard { background:none; border:none; color:white; font-size:1.5rem; cursor:pointer; }
+    .dashboard-content { padding:1.5rem; }
+    .admin-section { margin-bottom:2rem; border:1px solid var(--border-light); border-radius:16px; overflow:hidden; }
+    .admin-section-header { background: linear-gradient(135deg, rgba(14, 113, 98, 0.1) 0%, rgba(201, 160, 61, 0.1) 100%); padding:1rem; font-weight:700; color: var(--catholic-teal); cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .admin-section-body { padding:1rem; display:none; }
+    .admin-section-body.active { display:block; }
+    .admin-input-group { margin-bottom:1rem; }
+    .admin-input-group label { display:block; margin-bottom:0.3rem; font-weight:600; font-size:0.85rem; color: var(--catholic-teal); }
+    .admin-input-group input, .admin-input-group textarea { width:100%; padding:0.8rem; border:1px solid var(--border-light); border-radius:12px; outline:none; background: var(--bg-body); color: var(--text-primary); }
+    .admin-save-btn { background: var(--gradient-teal); color:white; border:none; padding:0.8rem 1.5rem; border-radius:30px; cursor:pointer; font-weight:600; width:100%; display:flex; align-items:center; justify-content:center; gap:0.5rem; margin-top:0.5rem; }
+    .admin-delete-inline { background:#e74c3c; color:white; border:none; padding:0.4rem 0.8rem; border-radius:8px; cursor:pointer; font-size:0.8rem; }
+    .admin-item-row { padding:0.8rem; border-bottom:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; }
+    .logout-btn { background:#e74c3c; margin-top:1rem; }
+    .image-upload-area { border:2px dashed var(--catholic-gold); border-radius:12px; padding:1rem; text-align:center; cursor:pointer; margin-bottom:1rem; transition:all 0.3s; }
+    .image-preview { max-width:100%; max-height:150px; border-radius:12px; margin-top:0.5rem; display:none; object-fit:cover; }
+    .login-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:2000; display:flex; align-items:center; justify-content:center; display:none; }
+    .login-overlay.active { display:flex; }
+    .login-box { background: var(--card-bg); border-radius:24px; padding:2rem; width:380px; text-align:center; box-shadow: var(--shadow-lg); }
+    .login-box input { width:100%; padding:0.8rem; margin-bottom:1rem; border:1px solid var(--border-light); border-radius:12px; background: var(--bg-body); color: var(--text-primary); }
+    .login-error { color:#e74c3c; font-size:0.8rem; margin-top:0.5rem; }
+    .admin-nav-badge { background: var(--catholic-gold); color:#1a0a2e !important; padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; }
+
+    /* Hero Slider, sections etc. */
+    .hero-slider { position: relative; height: 500px; overflow: hidden; }
+    .slides { position: relative; height: 100%; }
+    .slide { position: absolute; top:0; left:0; width:100%; height:100%; background-size:cover; background-position:center; opacity:0; transition:opacity 1s ease; display:flex; align-items:center; justify-content:center; text-align:center; color:white; }
+    .slide.active { opacity:1; }
+    .slide::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); }
+    .slide-content { position:relative; z-index:2; max-width:800px; padding:2rem; }
+    .slide-content h1 { font-size:3rem; font-family:'Cormorant Garamond', serif; margin-bottom:0.5rem; }
+    .slider-dots { position:absolute; bottom:20px; left:0; right:0; display:flex; justify-content:center; gap:10px; z-index:10; }
+    .dot { width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,0.5); cursor:pointer; }
+    .dot.active { background:var(--catholic-gold); transform:scale(1.2); }
+    .main-container { max-width:1400px; margin:0 auto; padding:2rem; }
+    .feature-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:2rem; margin-bottom:3rem; }
+    .feature-card { background: var(--card-bg); border-radius:20px; padding:2rem; text-align:center; box-shadow:var(--shadow-md); transition:transform 0.3s; border-left:4px solid var(--catholic-gold); }
+    .feature-icon { font-size:2.5rem; color:var(--catholic-gold); margin-bottom:1rem; }
+    .mass-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:1.5rem; margin-top:1rem; }
+    .mass-card { background:linear-gradient(135deg, rgba(14,113,98,0.05) 0%, rgba(201,160,61,0.05) 100%); border-radius:16px; padding:1.5rem; text-align:center; border:1px solid rgba(201,160,61,0.3); }
+    .section { background: var(--card-bg); border-radius:24px; padding:2.5rem; margin-bottom:2.5rem; box-shadow:var(--shadow-sm); border-left:4px solid var(--catholic-gold); display:none; }
+    .section.active-view { display:block; animation:fadeIn 0.5s ease-in-out forwards; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .section h2 { color:var(--catholic-teal); margin-bottom:1.5rem; font-size:1.8rem; font-family:'Cormorant Garamond', serif; display:flex; align-items:center; gap:0.6rem; border-bottom:1px solid #f0e6d2; padding-bottom:0.5rem; }
+    .gallery-filters { display:flex; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .filter-btn { background:var(--card-bg); border:1px solid var(--catholic-gold); padding:0.5rem 1.2rem; border-radius:30px; cursor:pointer; transition:all 0.3s; color:var(--text-primary); }
+    .filter-btn.active, .filter-btn:hover { background:var(--catholic-gold); color:#1a0a2e; }
+    .gallery-grid, .families-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:1.5rem; }
+    .gallery-item { background:var(--card-bg); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); transition:transform 0.3s; }
+    .gallery-item:hover { transform:translateY(-5px); }
+    .gallery-img { width:100%; height:220px; object-fit:cover; }
+    .gallery-info { padding:1rem; text-align:center; }
+    .gallery-title { font-weight:700; color:var(--catholic-teal); }
+    .family-card { background:var(--card-bg); border-radius:20px; overflow:hidden; box-shadow:var(--shadow-sm); border:1px solid var(--border-light); }
+    .family-header { background:var(--gradient-teal); color:white; padding:1rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .family-name { font-weight:700; font-size:1.2rem; }
+    .family-members { padding:1rem; border-top:1px solid var(--border-light); display:none; }
+    .family-members.open { display:block; }
+    .member-item { display:flex; gap:1rem; padding:0.8rem 0; border-bottom:1px solid var(--border-light); align-items:center; }
+    .member-photo { width:50px; height:50px; border-radius:50%; object-fit:cover; }
+    .member-details { flex:1; }
+    .member-name { font-weight:700; color:var(--catholic-teal); }
+    /* existing styles for leaders, events, etc. keep as before */
+    .sacraments-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1.5rem; }
+    .sacrament-item { background:linear-gradient(135deg, #faf6e9 0%, #f0e6d2 100%); border-radius:16px; padding:1.5rem; text-align:center; }
+    body.dark-mode .sacrament-item { background:#2a2a3a; }
+    .leaders-grid, .events-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem; }
+    .leader-card, .event-card { background:var(--card-bg); border-radius:20px; overflow:hidden; box-shadow:var(--shadow-sm); border:1px solid rgba(201,160,61,0.2); }
+    .leader-img, .event-img { width:100%; height:250px; object-fit:cover; }
+    .prayer-wall { max-height:450px; overflow-y:auto; margin-bottom:1.5rem; }
+    .prayer-card { background:rgba(201,160,61,0.08); border-radius:16px; padding:1.2rem; margin-bottom:1rem; border-left:4px solid var(--catholic-gold); }
+    .prayer-form { display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.5rem; background:rgba(0,0,0,0.02); padding:1.5rem; border-radius:16px; }
+    .prayer-input { flex:1; min-width:200px; padding:0.8rem 1.2rem; border:1px solid var(--border-light); border-radius:30px; background:var(--bg-body); color:var(--text-primary); }
+    .prayer-btn { background:var(--gradient-teal); border:none; padding:0.8rem 2rem; border-radius:30px; color:white; cursor:pointer; font-weight:600; }
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.5rem; }
+    .contact-card { background:linear-gradient(135deg, rgba(14,113,98,0.05) 0%, rgba(201,160,61,0.05) 100%); border-radius:16px; padding:2rem 1.5rem; text-align:center; }
+    .footer { background:linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 100%); color:white; text-align:center; padding:3rem 2rem; border-top:2px solid var(--catholic-gold); margin-top:4rem; }
+    .social-links { display:flex; justify-content:center; gap:1.5rem; margin-bottom:1.5rem; }
+    .social-links a { color:var(--catholic-gold); font-size:1.6rem; transition:all 0.3s; }
+    .social-links a:hover { transform:translateY(-3px); color:white; }
+    .modal-backdrop { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000; display:none; }
+    @media (max-width:768px) {
+        .header-container { flex-direction:column; }
+        .nav-menu { justify-content:center; }
+        .slide-content h1 { font-size:2.2rem; }
+        .main-container { padding:1rem; }
+        .section { padding:1.5rem; }
+        .admin-dashboard { width:100%; right:-100%; }
+        .chat-modal { width:90%; left:5%; right:5%; bottom:100px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <img src="https://cdn-icons-png.flaticon.com/512/211/211545.png" class="loading-logo" alt="Cross Logo">
+    <div class="loading-text">FOREVER CATHOLIQUE</div>
+    <div class="loading-spinner"></div>
+</div>
+
+<header class="header">
+    <div class="header-container">
+        <div class="logo-area">
+            <img src="https://cdn-icons-png.flaticon.com/512/211/211545.png" class="logo-img" alt="Cross Shield">
+            <span class="logo-text">✝ FOREVER CATHOLIQUE ✝</span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a class="nav-link active" data-section="home">Home</a></li>
+            <li><a class="nav-link" data-section="masstimes">Mass Times</a></li>
+            <li><a class="nav-link" data-section="sacraments">Sacraments</a></li>
+            <li><a class="nav-link" data-section="gospel">Gospel</a></li>
+            <li><a class="nav-link" data-section="gallery">Gallery</a></li>
+            <li><a class="nav-link" data-section="families">Families</a></li>
+            <li><a class="nav-link" data-section="events">Events</a></li>
+            <li><a class="nav-link" data-section="prayers">Prayers</a></li>
+            <li><a class="nav-link" data-section="contact">Contact</a></li>
+            <li><button class="dark-mode-toggle" id="darkModeToggleBtn"><i class="fas fa-moon"></i> Dark Mode</button></li>
+            <li id="adminNavItem" style="display: none;"><a class="admin-nav-badge" onclick="openAdminDashboard()"><i class="fas fa-crown"></i> Admin Panel</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- Admin Floating Button -->
+<div class="admin-float-btn" id="adminFloatBtn" onclick="openAdminLogin()">
+    <i class="fas fa-shield-alt"></i>
+</div>
+
+<!-- Chat Floating Button -->
+<div class="chat-float-btn" id="chatFloatBtn" onclick="openChatModal()">
+    <i class="fas fa-comment-dots"></i>
+</div>
+
+<!-- Chat Modal (same as before) -->
+<div class="chat-modal" id="chatModal">
+    <div class="chat-header"><div><h4><i class="fas fa-praying-hands"></i> Prayer Community Chat</h4><small>Live prayer fellowship</small></div><button class="close-chat" onclick="closeChatModal()">&times;</button></div>
+    <div class="chat-messages" id="chatMessagesContainer"></div>
+    <div id="chatNamePrompt" class="chat-name-prompt"><p>Enter your name to join:</p><input type="text" id="chatUserNameInput" placeholder="Your name"><button class="prayer-btn" onclick="joinChatRoom()">Join Chat</button></div>
+    <div id="chatInputArea" style="display: none;"><div class="chat-input-area"><input type="text" id="chatMessageInput" class="chat-input" placeholder="Type your prayer..."><button class="chat-send-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button></div></div>
+</div>
+
+<!-- Admin Dashboard -->
+<div class="admin-dashboard" id="adminDashboard">
+    <div class="dashboard-header"><h3><i class="fas fa-crown"></i> Admin Control Panel</h3><button class="close-dashboard" onclick="closeAdminDashboard()">&times;</button></div>
+    <div class="dashboard-content">
+        <!-- Existing admin sections (Mass, Gospel, Leaders, Events, Contact, Slider) -->
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('massTimesEditor')"><span><i class="fas fa-church"></i> Mass Times</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="massTimesEditor"><div id="massTimesList"></div><button class="admin-save-btn" onclick="openAddMassTimeModal()"><i class="fas fa-plus"></i> Add Mass</button></div></div>
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('gospelEditor')"><span><i class="fas fa-bible"></i> Daily Gospel</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="gospelEditor"><div class="admin-input-group"><label>Reference</label><input type="text" id="gospelRef"></div><div class="admin-input-group"><label>Text</label><textarea id="gospelText" rows="5"></textarea></div><div class="admin-input-group"><label>Reflection</label><textarea id="gospelReflection" rows="4"></textarea></div><button class="admin-save-btn" onclick="saveGospelData()">Save Gospel</button></div></div>
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('leadersEditor')"><span><i class="fas fa-user-tie"></i> Spiritual Leaders</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="leadersEditor"><div id="leadersList"></div><button class="admin-save-btn" onclick="openAddLeaderModal()">Add Leader</button></div></div>
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('eventsEditor')"><span><i class="fas fa-calendar-alt"></i> Events</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="eventsEditor"><div id="eventsList"></div><button class="admin-save-btn" onclick="openAddEventModal()">Add Event</button></div></div>
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('contactEditor')"><span><i class="fas fa-envelope"></i> Contact Info</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="contactEditor"><div class="admin-input-group"><label>Phone</label><input type="tel" id="contactPhone"></div><div class="admin-input-group"><label>Email</label><input type="email" id="contactEmail"></div><div class="admin-input-group"><label>Location</label><textarea id="contactLocation" rows="2"></textarea></div><button class="admin-save-btn" onclick="saveContactInfoData()">Save Contact</button></div></div>
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('sliderEditor')"><span><i class="fas fa-images"></i> Hero Slider</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="sliderEditor"><div id="sliderImagesList"></div><div style="border-top:1px dashed #ccc; padding-top:1rem;"><div class="admin-input-group"><label>Image URL</label><input type="url" id="newSlideImage"></div><div class="admin-input-group"><label>Title</label><input type="text" id="newSlideTitle"></div><div class="admin-input-group"><label>Subtitle</label><input type="text" id="newSlideSubtitle"></div><button class="admin-save-btn" onclick="addNewSlideItem()">Add Slide</button></div></div></div>
+
+        <!-- NEW: Gallery Manager -->
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('galleryEditor')"><span><i class="fas fa-photo-video"></i> Photo Gallery</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="galleryEditor"><div id="galleryPhotosList"></div><div style="border-top:1px dashed #ccc; padding-top:1rem;"><div class="admin-input-group"><label>Photo Title</label><input type="text" id="newPhotoTitle"></div><div class="admin-input-group"><label>Category</label><select id="newPhotoCategory"><option value="Choir">Choir</option><option value="Sub-family">Sub-family</option><option value="General">General</option></select></div><div class="admin-input-group"><label>Description (optional)</label><textarea id="newPhotoDesc" rows="2"></textarea></div><div class="image-upload-area" onclick="document.getElementById('photoImageInput').click()"><i class="fas fa-cloud-upload-alt"></i> Click to upload photo<input type="file" id="photoImageInput" style="display:none;" accept="image/*"><img id="photoImagePreview" class="image-preview"></div><input type="hidden" id="newPhotoImageUrl"><button class="admin-save-btn" onclick="addGalleryPhoto()">Add Photo</button></div></div></div>
+
+        <!-- NEW: Families & Members Manager -->
+        <div class="admin-section"><div class="admin-section-header" onclick="toggleSection('familiesEditor')"><span><i class="fas fa-users"></i> Families & Members</span><i class="fas fa-chevron-down"></i></div><div class="admin-section-body" id="familiesEditor"><div id="familiesListAdmin"></div><div style="border-top:1px dashed #ccc; padding-top:1rem;"><h4>Add New Family</h4><div class="admin-input-group"><label>Family Name</label><input type="text" id="newFamilyName"></div><div class="admin-input-group"><label>Description</label><textarea id="newFamilyDesc" rows="2"></textarea></div><button class="admin-save-btn" onclick="addFamily()">Create Family</button></div><hr style="margin:1rem 0"><div id="addMemberForm" style="display:none;"><h4>Add Member to <span id="selectedFamilyName"></span></h4><input type="hidden" id="selectedFamilyId"><div class="admin-input-group"><label>Member Name</label><input type="text" id="newMemberName"></div><div class="admin-input-group"><label>Role (e.g., Head, Mother, Child)</label><input type="text" id="newMemberRole"></div><div class="admin-input-group"><label>Phone</label><input type="text" id="newMemberPhone"></div><div class="admin-input-group"><label>Email</label><input type="email" id="newMemberEmail"></div><div class="image-upload-area" onclick="document.getElementById('memberPhotoInput').click()"><i class="fas fa-cloud-upload-alt"></i> Member Photo (optional)<input type="file" id="memberPhotoInput" style="display:none;" accept="image/*"><img id="memberPhotoPreview" class="image-preview"></div><input type="hidden" id="newMemberPhotoUrl"><button class="admin-save-btn" onclick="addMemberToFamily()">Add Member</button><button class="admin-save-btn" style="background:#666" onclick="cancelAddMember()">Cancel</button></div></div></div>
+
+        <button class="admin-save-btn logout-btn" onclick="logoutAdminProfile()"><i class="fas fa-sign-out-alt"></i> Exit Admin</button>
+    </div>
+</div>
+
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+        <i class="fas fa-shield-alt" style="font-size:3rem;color:var(--catholic-gold);"></i>
+        <h3>Admin Login</h3>
+        <p>Enter your credentials</p>
+        <input type="email" id="adminEmail" placeholder="Email" value="desirebizumuremyi1@gmail.com">
+        <input type="password" id="adminPassword" placeholder="Password">
+        <button class="admin-save-btn" onclick="verifyAdminLogin()">Login</button>
+        <div id="loginErrorMsg" class="login-error"></div>
+        <button onclick="closeLoginOverlay()" style="margin-top:1rem;background:none;border:none;cursor:pointer;">Cancel</button>
+    </div>
+</div>
+
+<!-- Modals for mass, leader, event (same as before) -->
+<div id="addMassTimeModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--card-bg); padding:2rem; border-radius:24px; z-index:2005; width:90%; max-width:400px;"><h3>Add Mass</h3><input type="text" id="newMassDay" placeholder="Day"><input type="text" id="newMassTime" placeholder="Time"><input type="text" id="newMassLanguage" placeholder="Language"><button onclick="commitNewMassTimeCard()" class="admin-save-btn">Add</button><button onclick="closeAddMassTimeModal()">Cancel</button></div>
+<div id="addLeaderModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--card-bg); padding:2rem; border-radius:24px; width:90%; max-width:480px;"><h3>Add Leader</h3><input type="text" id="newLeaderName" placeholder="Name"><input type="text" id="newLeaderPosition" placeholder="Position"><input type="email" id="newLeaderEmail" placeholder="Email"><div class="image-upload-area" onclick="document.getElementById('leaderImageInput').click()">Upload Photo<input type="file" id="leaderImageInput" style="display:none;"><img id="leaderImagePreview" class="image-preview"></div><input type="hidden" id="newLeaderImage"><button onclick="commitNewLeaderProfileCard()">Add</button><button onclick="closeAddLeaderModal()">Cancel</button></div>
+<div id="addEventModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--card-bg); padding:2rem; border-radius:24px; width:90%; max-width:480px;"><h3>Add Event</h3><input type="text" id="newEventTitle" placeholder="Title"><input type="date" id="newEventDate"><textarea id="newEventDesc" placeholder="Description"></textarea><div class="image-upload-area" onclick="document.getElementById('eventImageInput').click()">Upload Image<input type="file" id="eventImageInput" style="display:none;"><img id="eventImagePreview" class="image-preview"></div><input type="hidden" id="newEventImage"><button onclick="commitNewEventScheduleCard()">Add</button><button onclick="closeAddEventModal()">Cancel</button></div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeAllActiveModals()"></div>
+
+<div class="hero-slider"><div class="slides" id="heroSlidesContainer"></div><div class="slider-dots" id="sliderDotsContainer"></div></div>
+
+<main class="main-container">
+    <!-- Home section (same) -->
+    <section class="section active-view" id="view-home"><div class="feature-grid"><div class="feature-card"><i class="fas fa-cross feature-icon"></i><h3>Divine Liturgy Masses</h3><p>Join our weekly liturgies.</p></div><div class="feature-card"><i class="fas fa-dove feature-icon"></i><h3>Sacraments Gateway</h3><p>Baptism, Eucharist, Penance.</p></div><div class="feature-card"><i class="fas fa-heart feature-icon"></i><h3>Student Chaplaincy</h3><p>Guidance and spiritual support.</p></div></div><div style="background:var(--card-bg); border-radius:20px; padding:2rem; text-align:center;"><h3 style="font-family:'Cormorant Garamond';color:var(--catholic-teal);">Forever TVET Institute Chapel Assembly</h3><p>Welcome to our digital chapel community.</p></div></section>
+
+    <section class="section" id="view-masstimes"><h2><i class="fas fa-clock"></i> Mass Times</h2><div class="mass-grid" id="publicMassTimesGrid"></div></section>
+    <section class="section" id="view-sacraments"><h2><i class="fas fa-scroll"></i> Sacraments</h2><div class="sacraments-grid"><div class="sacrament-item"><div class="sacrament-icon">💧</div><h3>Baptism</h3></div><div class="sacrament-item"><div class="sacrament-icon">🍞</div><h3>Eucharist</h3></div><div class="sacrament-item"><div class="sacrament-icon">🔑</div><h3>Reconciliation</h3></div><div class="sacrament-item"><div class="sacrament-icon">🕊️</div><h3>Confirmation</h3></div></div></section>
+    <section class="section" id="view-gospel"><h2><i class="fas fa-bible"></i> Daily Gospel</h2><div class="gospel-display-box"><div class="gospel-meta-ref" id="publicGospelRef"></div><div class="gospel-body-quote" id="publicGospelText"></div><div><h4>Reflection</h4><p id="publicGospelReflection"></p></div></div></section>
+
+    <!-- NEW: Gallery Section -->
+    <section class="section" id="view-gallery">
+        <h2><i class="fas fa-images"></i> Photo Gallery</h2>
+        <div class="gallery-filters" id="galleryFilters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="Choir">Choir</button>
+            <button class="filter-btn" data-category="Sub-family">Sub‑family</button>
+            <button class="filter-btn" data-category="General">General</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- NEW: Families Section -->
+    <section class="section" id="view-families">
+        <h2><i class="fas fa-users"></i> Our Families & Small Christian Communities</h2>
+        <div class="families-grid" id="familiesGrid"></div>
+    </section>
+
+    <section class="section" id="view-events"><h2><i class="fas fa-calendar-alt"></i> Upcoming Events</h2><div class="events-grid" id="publicEventsGrid"></div></section>
+    <section class="section" id="view-prayers"><h2><i class="fas fa-hands-praying"></i> Prayer Intentions Wall</h2><div class="prayer-wall" id="prayerWallContainer"></div><form class="prayer-form" onsubmit="submitPrayerForm(event)"><input type="text" id="prayerInputName" placeholder="Your name"><input type="text" id="prayerInputText" placeholder="Prayer intention" required><button type="submit" class="prayer-btn">Post</button></form></section>
+    <section class="section" id="view-contact"><h2><i class="fas fa-address-book"></i> Contact & Leadership</h2><h3>Spiritual Chaplains</h3><div class="leaders-grid" id="publicLeadersGrid"></div><h3>Office Hub</h3><div class="contact-grid"><div class="contact-card"><i class="fas fa-phone-alt"></i><h4>Phone</h4><p id="publicPhoneText"></p></div><div class="contact-card"><i class="fas fa-envelope-open-text"></i><h4>Email</h4><p id="publicEmailText"></p></div><div class="contact-card"><i class="fas fa-map-marked-alt"></i><h4>Location</h4><p id="publicLocationText"></p></div></div></section>
+</main>
+
+<footer class="footer">
+    <div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+    <p style="font-family:'Cormorant Garamond'; font-size:1.3rem; color:var(--catholic-gold);">✝ FOREVER CATHOLIQUE ✝</p>
+    <p>Catholic Chapel at Forever TVET Institute</p>
+    <p class="footer-credits">&copy; 2026 Forever Catholique</p>
+</footer>
+
+<script>
+    // --------------------------------------------------------------
+    // DATA STRUCTURES (localStorage)
+    // --------------------------------------------------------------
+    let appState = {
+        slides: JSON.parse(localStorage.getItem('fc_slides')) || [
+            { image: "https://images.pexels.com/photos/2078104/pexels-photo-2078104.jpeg?auto=compress&cs=tinysrgb&w=1600&h=500&dpr=2", title: "Forever Catholique", subtitle: '"I am the way, the truth, and the life" — John 14:6' },
+            { image: "https://images.pexels.com/photos/2607327/pexels-photo-2607327.jpeg?auto=compress&cs=tinysrgb&w=1600&h=500&dpr=2", title: "Welcome to Our Chapel", subtitle: "A holy sanctuary" },
+            { image: "https://images.pexels.com/photos/1876696/pexels-photo-1876696.jpeg?auto=compress&cs=tinysrgb&w=1600&h=500&dpr=2", title: "Join Our Liturgy", subtitle: "Spiritual growth" }
+        ],
+        masses: JSON.parse(localStorage.getItem('fc_masses')) || [
+            { id: "m1", day: "Sunday Morning", time: "08:30 AM & 10:30 AM", language: "Kinyarwanda & English" },
+            { id: "m2", day: "Wednesday Midweek", time: "12:15 PM", language: "Kinyarwanda" },
+            { id: "m3", day: "First Friday", time: "05:00 PM", language: "English" }
+        ],
+        gospel: JSON.parse(localStorage.getItem('fc_gospel')) || { ref: "John 15:5", text: "I am the vine; you are the branches...", reflection: "Remain in Christ." },
+        leaders: JSON.parse(localStorage.getItem('fc_leaders')) || [
+            { id: "l1", name: "Rev. Fr. Jean de Dieu", position: "Chaplain", email: "fr.jean@chapel.rw", image: "https://images.pexels.com/photos/4158293/pexels-photo-4158293.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: "l2", name: "Sr. Maria Mutoni", position: "Youth Counselor", email: "sr.maria@chapel.rw", image: "https://images.pexels.com/photos/3747139/pexels-photo-3747139.jpeg?auto=compress&cs=tinysrgb&w=400" }
+        ],
+        events: JSON.parse(localStorage.getItem('fc_events')) || [
+            { id: "e1", title: "Welcoming Mass", date: "2026-06-05", desc: "For new students", image: "https://images.pexels.com/photos/2968388/pexels-photo-2968388.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: "e2", title: "St. Joseph Workshop", date: "2026-05-19", desc: "Prayer for trades", image: "https://images.pexels.com/photos/2566581/pexels-photo-2566581.jpeg?auto=compress&cs=tinysrgb&w=600" }
+        ],
+        contact: JSON.parse(localStorage.getItem('fc_contact')) || { phone: "+250 788 123 456", email: "chapel@forevertvet.ac.rw", location: "Nyacyonga, Gasabo, Kigali" },
+        prayers: JSON.parse(localStorage.getItem('fc_prayers')) || [
+            { name: "Mugisha E.", text: "Pray for exam success." },
+            { name: "Anonymous", text: "Healing for my mother." }
+        ],
+        galleryPhotos: JSON.parse(localStorage.getItem('fc_gallery')) || [
+            { id: "g1", title: "Choir Practice", category: "Choir", description: "Weekly choir rehearsal", imageUrl: "https://images.pexels.com/photos/2690775/pexels-photo-2690775.jpeg?auto=compress&cs=tinysrgb&w=600", dateAdded: Date.now() },
+            { id: "g2", title: "Family Picnic", category: "Sub-family", description: "St. Joseph sub-family gathering", imageUrl: "https://images.pexels.com/photos/6641593/pexels-photo-6641593.jpeg?auto=compress&cs=tinysrgb&w=600", dateAdded: Date.now() },
+            { id: "g3", title: "Mass Celebration", category: "General", description: "Sunday liturgy", imageUrl: "https://images.pexels.com/photos/2607327/pexels-photo-2607327.jpeg?auto=compress&cs=tinysrgb&w=600", dateAdded: Date.now() }
+        ],
+        families: JSON.parse(localStorage.getItem('fc_families')) || [
+            { id: "fam1", name: "St. Joseph Family", description: "Devoted to St. Joseph, meeting every Thursday.", members: [{ name: "John Mugisha", role: "Head", phone: "+250 788 111 222", email: "john@example.com", photo: "" }, { name: "Marie Mugisha", role: "Mother", phone: "+250 788 333 444", email: "", photo: "" }] },
+            { id: "fam2", name: "St. Monica Choir", description: "Choir group under the sub-family of Our Lady.", members: [{ name: "Alice Uwase", role: "Choir Leader", phone: "+250 788 555 666", email: "alice@example.com", photo: "" }] }
+        ],
+        isAdminLoggedIn: sessionStorage.getItem('fc_admin_auth') === 'true'
+    };
+
+    let chatMessages = JSON.parse(localStorage.getItem('fc_chatMessages')) || [{ name: "Prayer Bot", message: "Welcome to prayer chat!", timestamp: Date.now() }];
+    let currentChatUserName = localStorage.getItem('fc_chatUserName') || null;
+
+    function syncStorage() {
+        localStorage.setItem('fc_slides', JSON.stringify(appState.slides));
+        localStorage.setItem('fc_masses', JSON.stringify(appState.masses));
+        localStorage.setItem('fc_gospel', JSON.stringify(appState.gospel));
+        localStorage.setItem('fc_leaders', JSON.stringify(appState.leaders));
+        localStorage.setItem('fc_events', JSON.stringify(appState.events));
+        localStorage.setItem('fc_contact', JSON.stringify(appState.contact));
+        localStorage.setItem('fc_prayers', JSON.stringify(appState.prayers));
+        localStorage.setItem('fc_gallery', JSON.stringify(appState.galleryPhotos));
+        localStorage.setItem('fc_families', JSON.stringify(appState.families));
+        localStorage.setItem('fc_chatMessages', JSON.stringify(chatMessages));
+        if (currentChatUserName) localStorage.setItem('fc_chatUserName', currentChatUserName);
+        else localStorage.removeItem('fc_chatUserName');
+    }
+
+    // DARK MODE
+    function initDarkMode() { const dark = localStorage.getItem('fc_darkMode')==='true'; if(dark) document.body.classList.add('dark-mode'); updateDarkButton(); }
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); localStorage.setItem('fc_darkMode', document.body.classList.contains('dark-mode')); updateDarkButton(); }
+    function updateDarkButton() { const btn=document.getElementById('darkModeToggleBtn'); if(document.body.classList.contains('dark-mode')) btn.innerHTML='<i class="fas fa-sun"></i> Light Mode'; else btn.innerHTML='<i class="fas fa-moon"></i> Dark Mode'; }
+    document.getElementById('darkModeToggleBtn').addEventListener('click', toggleDarkMode);
+
+    // CHAT (same as before)
+    function renderChatMessages() { const container=document.getElementById('chatMessagesContainer'); if(!container) return; container.innerHTML=chatMessages.map(msg=>`<div class="chat-message ${msg.name===currentChatUserName?'user-message':'other-message'}"><span class="message-name">${escapeHtml(msg.name)}</span>${escapeHtml(msg.message)}<span class="message-time">${new Date(msg.timestamp).toLocaleTimeString()}</span></div>`).join(''); container.scrollTop=container.scrollHeight; }
+    function openChatModal() { const modal=document.getElementById('chatModal'); if(currentChatUserName){ document.getElementById('chatNamePrompt').style.display='none'; document.getElementById('chatInputArea').style.display='block'; } else { document.getElementById('chatNamePrompt').style.display='block'; document.getElementById('chatInputArea').style.display='none'; } modal.classList.add('open'); renderChatMessages(); }
+    function closeChatModal() { document.getElementById('chatModal').classList.remove('open'); }
+    function joinChatRoom() { const name=document.getElementById('chatUserNameInput').value.trim(); if(name){ currentChatUserName=name; localStorage.setItem('fc_chatUserName',name); document.getElementById('chatNamePrompt').style.display='none'; document.getElementById('chatInputArea').style.display='block'; chatMessages.push({name:"Prayer Bot",message:`${name} joined the chat! 🙏`,timestamp:Date.now()}); syncStorage(); renderChatMessages(); } else alert("Enter name"); }
+    function sendChatMessage() { const input=document.getElementById('chatMessageInput'); const msg=input.value.trim(); if(!msg) return; if(!currentChatUserName) return alert("Join chat first"); chatMessages.push({name:currentChatUserName,message:msg,timestamp:Date.now()}); syncStorage(); renderChatMessages(); input.value=''; }
+
+    // RENDER FUNCTIONS (existing + new)
+    function renderHeroSlider() { /* same as before */ const c=document.getElementById('heroSlidesContainer'); const d=document.getElementById('sliderDotsContainer'); if(!c) return; c.innerHTML=''; d.innerHTML=''; if(!appState.slides.length) return; appState.slides.forEach((s,i)=>{ const div=document.createElement('div'); div.className=`slide ${i===0?'active':''}`; div.style.backgroundImage=`url('${s.image}')`; div.innerHTML=`<div class="slide-content"><h1>${escapeHtml(s.title)}</h1><p>${escapeHtml(s.subtitle)}</p></div>`; c.appendChild(div); const dot=document.createElement('div'); dot.className=`dot ${i===0?'active':''}`; dot.onclick=()=>jumpToSlide(i); d.appendChild(dot); }); startSliderAuto(); }
+    let slideInterval; function startSliderAuto(){ if(slideInterval) clearInterval(slideInterval); slideInterval=setInterval(()=>{ const slides=document.querySelectorAll('#heroSlidesContainer .slide'); const dots=document.querySelectorAll('#sliderDotsContainer .dot'); if(slides.length<=1) return; let active=0; slides.forEach((s,i)=>{if(s.classList.contains('active')) active=i;}); slides[active].classList.remove('active'); dots[active].classList.remove('active'); let next=(active+1)%slides.length; slides[next].classList.add('active'); dots[next].classList.add('active'); },5000); }
+    function jumpToSlide(idx){ clearInterval(slideInterval); const slides=document.querySelectorAll('#heroSlidesContainer .slide'); const dots=document.querySelectorAll('#sliderDotsContainer .dot'); slides.forEach((s,i)=>{s.classList.toggle('active',i===idx); dots[i].classList.toggle('active',i===idx);}); startSliderAuto(); }
+
+    function renderMassTimes() { const grid=document.getElementById('publicMassTimesGrid'); if(grid) grid.innerHTML=appState.masses.map(m=>`<div class="mass-card"><div class="mass-day">${escapeHtml(m.day)}</div><div class="mass-time">${escapeHtml(m.time)}</div><div class="mass-lang">${escapeHtml(m.language)}</div></div>`).join(''); if(appState.isAdminLoggedIn && document.getElementById('massTimesList')) document.getElementById('massTimesList').innerHTML=appState.masses.map(m=>`<div class="admin-item-row"><div><strong>${escapeHtml(m.day)}</strong> (${escapeHtml(m.time)})</div><button class="admin-delete-inline" onclick="removeMass('${m.id}')"><i class="fas fa-trash"></i></button></div>`).join(''); }
+    function renderGospel() { document.getElementById('publicGospelRef').innerText=appState.gospel.ref; document.getElementById('publicGospelText').innerText=appState.gospel.text; document.getElementById('publicGospelReflection').innerText=appState.gospel.reflection; if(appState.isAdminLoggedIn){ document.getElementById('gospelRef').value=appState.gospel.ref; document.getElementById('gospelText').value=appState.gospel.text; document.getElementById('gospelReflection').value=appState.gospel.reflection; } }
+    function renderLeaders() { const grid=document.getElementById('publicLeadersGrid'); if(grid) grid.innerHTML=appState.leaders.map(l=>`<div class="leader-card"><img src="${l.image}" class="leader-img"><div class="leader-info"><div class="leader-name">${escapeHtml(l.name)}</div><div>${escapeHtml(l.position)}</div><div>${escapeHtml(l.email)}</div></div></div>`).join(''); if(appState.isAdminLoggedIn && document.getElementById('leadersList')) document.getElementById('leadersList').innerHTML=appState.leaders.map(l=>`<div class="admin-item-row"><div><strong>${escapeHtml(l.name)}</strong> - ${escapeHtml(l.position)}</div><button class="admin-delete-inline" onclick="removeLeader('${l.id}')"><i class="fas fa-trash"></i></button></div>`).join(''); }
+    function renderEvents() { const grid=document.getElementById('publicEventsGrid'); if(grid) grid.innerHTML=appState.events.map(e=>`<div class="event-card"><img src="${e.image}" class="event-img"><div class="event-info"><div class="event-title">${escapeHtml(e.title)}</div><div class="event-date">${new Date(e.date).toLocaleDateString()}</div><div>${escapeHtml(e.desc)}</div></div></div>`).join(''); if(appState.isAdminLoggedIn && document.getElementById('eventsList')) document.getElementById('eventsList').innerHTML=appState.events.map(e=>`<div class="admin-item-row"><div><strong>${escapeHtml(e.title)}</strong> (${e.date})</div><button class="admin-delete-inline" onclick="removeEvent('${e.id}')"><i class="fas fa-trash"></i></button></div>`).join(''); }
+    function renderContact() { document.getElementById('publicPhoneText').innerText=appState.contact.phone; document.getElementById('publicEmailText').innerText=appState.contact.email; document.getElementById('publicLocationText').innerText=appState.contact.location; if(appState.isAdminLoggedIn){ document.getElementById('contactPhone').value=appState.contact.phone; document.getElementById('contactEmail').value=appState.contact.email; document.getElementById('contactLocation').value=appState.contact.location; } }
+    function renderPrayers() { const container=document.getElementById('prayerWallContainer'); if(!container) return; container.innerHTML=appState.prayers.map(p=>`<div class="prayer-card"><div class="prayer-name">${escapeHtml(p.name||'Anonymous')}</div><div>${escapeHtml(p.text)}</div></div>`).join(''); }
+    function submitPrayerForm(e){ e.preventDefault(); const name=document.getElementById('prayerInputName').value.trim(); const text=document.getElementById('prayerInputText').value.trim(); if(text){ appState.prayers.push({name:name||'Anonymous',text}); syncStorage(); renderPrayers(); document.getElementById('prayerInputText').value=''; } }
+
+    // Gallery rendering
+    let currentGalleryFilter = 'all';
+    function renderGallery() {
+        const container = document.getElementById('galleryGrid');
+        if(!container) return;
+        const filtered = currentGalleryFilter === 'all' ? appState.galleryPhotos : appState.galleryPhotos.filter(p => p.category === currentGalleryFilter);
+        container.innerHTML = filtered.map(p => `
+            <div class="gallery-item">
+                <img src="${p.imageUrl}" class="gallery-img" alt="${escapeHtml(p.title)}">
+                <div class="gallery-info">
+                    <div class="gallery-title">${escapeHtml(p.title)}</div>
+                    <div class="gallery-category"><i class="fas fa-tag"></i> ${p.category}</div>
+                    <div class="gallery-desc">${escapeHtml(p.description||'')}</div>
+                </div>
+            </div>
+        `).join('');
+        if(appState.isAdminLoggedIn && document.getElementById('galleryPhotosList')) {
+            document.getElementById('galleryPhotosList').innerHTML = appState.galleryPhotos.map(p => `<div class="admin-item-row"><div><strong>${escapeHtml(p.title)}</strong> (${p.category})</div><button class="admin-delete-inline" onclick="deleteGalleryPhoto('${p.id}')"><i class="fas fa-trash"></i></button></div>`).join('');
+        }
+    }
+    function setGalleryFilter(cat) {
+        currentGalleryFilter = cat;
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.filter-btn[data-category="${cat}"]`).classList.add('active');
+        renderGallery();
+    }
+    function addGalleryPhoto() {
+        const title = document.getElementById('newPhotoTitle').value.trim();
+        const category = document.getElementById('newPhotoCategory').value;
+        const desc = document.getElementById('newPhotoDesc').value.trim();
+        const imageUrl = document.getElementById('newPhotoImageUrl').value;
+        if(!title || !imageUrl) { alert("Title and image required"); return; }
+        appState.galleryPhotos.push({ id: 'photo_'+Date.now(), title, category, description: desc, imageUrl, dateAdded: Date.now() });
+        syncStorage(); renderGallery();
+        document.getElementById('newPhotoTitle').value=''; document.getElementById('newPhotoDesc').value=''; document.getElementById('newPhotoImageUrl').value=''; document.getElementById('photoImagePreview').style.display='none';
+    }
+    function deleteGalleryPhoto(id) { if(confirm("Delete photo?")) { appState.galleryPhotos = appState.galleryPhotos.filter(p=>p.id!==id); syncStorage(); renderGallery(); } }
+
+    // Families rendering
+    function renderFamilies() {
+        const container = document.getElementById('familiesGrid');
+        if(!container) return;
+        container.innerHTML = appState.families.map(fam => `
+            <div class="family-card">
+                <div class="family-header" onclick="toggleFamilyMembers('${fam.id}')">
+                    <span class="family-name">${escapeHtml(fam.name)}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="family-members" id="family-${fam.id}">
+                    <p style="margin-bottom:0.5rem; color:var(--catholic-gold);">${escapeHtml(fam.description||'')}</p>
+                    ${fam.members.map(m => `
+                        <div class="member-item">
+                            ${m.photo ? `<img src="${m.photo}" class="member-photo">` : `<div class="member-photo" style="background:var(--catholic-gold); display:flex; align-items:center; justify-content:center;"><i class="fas fa-user"></i></div>`}
+                            <div class="member-details">
+                                <div class="member-name">${escapeHtml(m.name)}</div>
+                                <div>${escapeHtml(m.role||'Member')}</div>
+                                ${m.phone ? `<div><i class="fas fa-phone"></i> ${escapeHtml(m.phone)}</div>` : ''}
+                                ${m.email ? `<div><i class="fas fa-envelope"></i> ${escapeHtml(m.email)}</div>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                    ${appState.isAdminLoggedIn ? `<button class="admin-save-btn" style="margin-top:0.5rem; padding:0.3rem;" onclick="openAddMemberForm('${fam.id}','${escapeHtml(fam.name)}')"><i class="fas fa-plus"></i> Add Member</button>` : ''}
+                </div>
+            </div>
+        `).join('');
+        // Admin list
+        if(appState.isAdminLoggedIn && document.getElementById('familiesListAdmin')) {
+            document.getElementById('familiesListAdmin').innerHTML = appState.families.map(fam => `
+                <div class="admin-item-row">
+                    <div><strong>${escapeHtml(fam.name)}</strong> (${fam.members.length} members)</div>
+                    <button class="admin-delete-inline" onclick="deleteFamily('${fam.id}')"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+    }
+    window.toggleFamilyMembers = function(famId) { document.getElementById(`family-${famId}`).classList.toggle('open'); };
+    function addFamily() {
+        const name = document.getElementById('newFamilyName').value.trim();
+        const desc = document.getElementById('newFamilyDesc').value.trim();
+        if(!name) { alert("Family name required"); return; }
+        appState.families.push({ id: 'fam_'+Date.now(), name, description: desc, members: [] });
+        syncStorage(); renderFamilies();
+        document.getElementById('newFamilyName').value=''; document.getElementById('newFamilyDesc').value='';
+    }
+    function deleteFamily(id) { if(confirm("Delete family and all members?")) { appState.families = appState.families.filter(f=>f.id!==id); syncStorage(); renderFamilies(); } }
+    window.openAddMemberForm = function(famId, famName) {
+        document.getElementById('selectedFamilyId').value = famId;
+        document.getElementById('selectedFamilyName').innerText = famName;
+        document.getElementById('addMemberForm').style.display = 'block';
+        document.getElementById('newMemberName').value = '';
+        document.getElementById('newMemberRole').value = '';
+        document.getElementById('newMemberPhone').value = '';
+        document.getElementById('newMemberEmail').value = '';
+        document.getElementById('newMemberPhotoUrl').value = '';
+        document.getElementById('memberPhotoPreview').style.display = 'none';
+    };
+    window.cancelAddMember = function() { document.getElementById('addMemberForm').style.display = 'none'; };
+    function addMemberToFamily() {
+        const famId = document.getElementById('selectedFamilyId').value;
+        const name = document.getElementById('newMemberName').value.trim();
+        const role = document.getElementById('newMemberRole').value.trim();
+        const phone = document.getElementById('newMemberPhone').value.trim();
+        const email = document.getElementById('newMemberEmail').value.trim();
+        const photo = document.getElementById('newMemberPhotoUrl').value;
+        if(!name) { alert("Member name required"); return; }
+        const family = appState.families.find(f=>f.id===famId);
+        if(family) {
+            family.members.push({ name, role: role||'Member', phone, email, photo });
+            syncStorage(); renderFamilies();
+            cancelAddMember();
+        }
+    }
+
+    // Admin mutators (existing)
+    window.commitNewMassTimeCard = function() { let d=document.getElementById('newMassDay').value.trim(), t=document.getElementById('newMassTime').value.trim(), l=document.getElementById('newMassLanguage').value.trim(); if(!d||!t) return; appState.masses.push({id:'m'+Date.now(), day:d, time:t, language:l||''}); syncStorage(); renderMassTimes(); closeAddMassTimeModal(); };
+    window.removeMass = function(id) { if(confirm("Delete?")){ appState.masses=appState.masses.filter(m=>m.id!==id); syncStorage(); renderMassTimes(); } };
+    window.saveGospelData = function() { appState.gospel.ref=document.getElementById('gospelRef').value; appState.gospel.text=document.getElementById('gospelText').value; appState.gospel.reflection=document.getElementById('gospelReflection').value; syncStorage(); renderGospel(); alert("Saved"); };
+    window.commitNewLeaderProfileCard = function() { let n=document.getElementById('newLeaderName').value.trim(), p=document.getElementById('newLeaderPosition').value.trim(), e=document.getElementById('newLeaderEmail').value.trim(), img=document.getElementById('newLeaderImage').value; if(!n||!p) return; appState.leaders.push({id:'l'+Date.now(), name:n, position:p, email:e||"", image:img||"https://images.pexels.com/photos/4158293/pexels-photo-4158293.jpeg?auto=compress&cs=tinysrgb&w=400"}); syncStorage(); renderLeaders(); closeAddLeaderModal(); };
+    window.removeLeader = function(id) { if(confirm("Delete?")){ appState.leaders=appState.leaders.filter(l=>l.id!==id); syncStorage(); renderLeaders(); } };
+    window.commitNewEventScheduleCard = function() { let t=document.getElementById('newEventTitle').value.trim(), d=document.getElementById('newEventDate').value, desc=document.getElementById('newEventDesc').value.trim(), img=document.getElementById('newEventImage').value; if(!t||!d) return; appState.events.push({id:'e'+Date.now(), title:t, date:d, desc:desc||"", image:img||"https://images.pexels.com/photos/2566581/pexels-photo-2566581.jpeg?auto=compress&cs=tinysrgb&w=600"}); syncStorage(); renderEvents(); closeAddEventModal(); };
+    window.removeEvent = function(id) { if(confirm("Delete?")){ appState.events=appState.events.filter(e=>e.id!==id); syncStorage(); renderEvents(); } };
+    window.saveContactInfoData = function() { appState.contact.phone=document.getElementById('contactPhone').value; appState.contact.email=document.getElementById('contactEmail').value; appState.contact.location=document.getElementById('contactLocation').value; syncStorage(); renderContact(); alert("Saved"); };
+    window.addNewSlideItem = function() { let url=document.getElementById('newSlideImage').value.trim(), title=document.getElementById('newSlideTitle').value.trim(), sub=document.getElementById('newSlideSubtitle').value.trim(); if(!url) return; appState.slides.push({image:url, title:title||"Slide", subtitle:sub||""}); syncStorage(); renderHeroSlider(); };
+    window.removeCarouselSlideInstance = function(idx) { if(confirm("Delete slide?")) { appState.slides.splice(idx,1); syncStorage(); renderHeroSlider(); } };
+
+    // Admin login/logout
+    function enableAdminWorkspace() {
+        appState.isAdminLoggedIn=true; sessionStorage.setItem('fc_admin_auth','true');
+        document.getElementById('adminNavItem').style.display='block';
+        document.querySelector('#adminFloatBtn i').className='fas fa-cog';
+        renderMassTimes(); renderLeaders(); renderEvents(); renderContact(); renderGallery(); renderFamilies();
+        if(document.getElementById('sliderImagesList')) document.getElementById('sliderImagesList').innerHTML=appState.slides.map((s,i)=>`<div class="admin-item-row"><div><strong>Slide ${i+1}</strong>: ${s.title}</div><button class="admin-delete-inline" onclick="removeCarouselSlideInstance(${i})"><i class="fas fa-trash"></i></button></div>`).join('');
+    }
+    window.verifyAdminLogin = function() { let email=document.getElementById('adminEmail').value.trim(), pwd=document.getElementById('adminPassword').value; if(email==="desirebizumuremyi1@gmail.com" && pwd==="forever123"){ enableAdminWorkspace(); closeLoginOverlay(); openAdminDashboard(); } else { document.getElementById('loginErrorMsg').innerText="Invalid credentials"; } };
+    window.logoutAdminProfile = function() { appState.isAdminLoggedIn=false; sessionStorage.removeItem('fc_admin_auth'); closeAdminDashboard(); document.getElementById('adminNavItem').style.display='none'; document.querySelector('#adminFloatBtn i').className='fas fa-shield-alt'; renderMassTimes(); renderLeaders(); renderEvents(); renderGallery(); renderFamilies(); };
+    function openAdminLogin() { if(appState.isAdminLoggedIn) openAdminDashboard(); else document.getElementById('loginOverlay').classList.add('active'); }
+    function closeLoginOverlay() { document.getElementById('loginOverlay').classList.remove('active'); document.getElementById('adminPassword').value=''; document.getElementById('loginErrorMsg').innerText=''; }
+    function openAdminDashboard() { document.getElementById('adminDashboard').classList.add('open'); }
+    function closeAdminDashboard() { document.getElementById('adminDashboard').classList.remove('open'); }
+    function toggleSection(id) { document.getElementById(id).classList.toggle('active'); }
+    function openAddMassTimeModal() { document.getElementById('modalBackdrop').style.display='block'; document.getElementById('addMassTimeModal').style.display='block'; }
+    function closeAddMassTimeModal() { document.getElementById('modalBackdrop').style.display='none'; document.getElementById('addMassTimeModal').style.display='none'; }
+    function openAddLeaderModal() { document.getElementById('modalBackdrop').style.display='block'; document.getElementById('addLeaderModal').style.display='block'; }
+    function closeAddLeaderModal() { document.getElementById('modalBackdrop').style.display='none'; document.getElementById('addLeaderModal').style.display='none'; }
+    function openAddEventModal() { document.getElementById('modalBackdrop').style.display='block'; document.getElementById('addEventModal').style.display='block'; }
+    function closeAddEventModal() { document.getElementById('modalBackdrop').style.display='none'; document.getElementById('addEventModal').style.display='none'; }
+    function closeAllActiveModals() { closeAddMassTimeModal(); closeAddLeaderModal(); closeAddEventModal(); }
+
+    // Image upload helpers (base64)
+    document.getElementById('leaderImageInput')?.addEventListener('change', function(e) { const f=e.target.files[0]; if(f){ const r=new FileReader(); r.onload=ev=>{ document.getElementById('newLeaderImage').value=ev.target.result; document.getElementById('leaderImagePreview').src=ev.target.result; document.getElementById('leaderImagePreview').style.display='inline-block'; }; r.readAsDataURL(f); } });
+    document.getElementById('eventImageInput')?.addEventListener('change', function(e) { const f=e.target.files[0]; if(f){ const r=new FileReader(); r.onload=ev=>{ document.getElementById('newEventImage').value=ev.target.result; document.getElementById('eventImagePreview').src=ev.target.result; document.getElementById('eventImagePreview').style.display='inline-block'; }; r.readAsDataURL(f); } });
+    document.getElementById('photoImageInput')?.addEventListener('change', function(e) { const f=e.target.files[0]; if(f){ const r=new FileReader(); r.onload=ev=>{ document.getElementById('newPhotoImageUrl').value=ev.target.result; document.getElementById('photoImagePreview').src=ev.target.result; document.getElementById('photoImagePreview').style.display='inline-block'; }; r.readAsDataURL(f); } });
+    document.getElementById('memberPhotoInput')?.addEventListener('change', function(e) { const f=e.target.files[0]; if(f){ const r=new FileReader(); r.onload=ev=>{ document.getElementById('newMemberPhotoUrl').value=ev.target.result; document.getElementById('memberPhotoPreview').src=ev.target.result; document.getElementById('memberPhotoPreview').style.display='inline-block'; }; r.readAsDataURL(f); } });
+
+    function escapeHtml(s){ if(!s) return ''; return s.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m; }); }
+
+    // Navigation
+    document.querySelectorAll('.nav-link').forEach(link=>{
+        link.addEventListener('click',(e)=>{
+            const target=e.currentTarget.getAttribute('data-section');
+            document.querySelectorAll('.section').forEach(sec=>sec.classList.remove('active-view'));
+            document.getElementById(`view-${target}`).classList.add('active-view');
+            document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            window.scrollTo({top:0,behavior:'smooth'});
+        });
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+        btn.addEventListener('click',()=>setGalleryFilter(btn.getAttribute('data-category')));
+    });
+
+    // Initialization
+    window.addEventListener('DOMContentLoaded',()=>{
+        initDarkMode();
+        renderHeroSlider();
+        renderMassTimes();
+        renderGospel();
+        renderLeaders();
+        renderEvents();
+        renderContact();
+        renderPrayers();
+        renderGallery();
+        renderFamilies();
+        if(appState.isAdminLoggedIn) enableAdminWorkspace();
+        setTimeout(()=>{ const loader=document.getElementById('loadingScreen'); if(loader) loader.classList.add('hide'); },600);
+    });
+</script>
+</body>
+</html>
